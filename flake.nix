@@ -9,9 +9,14 @@
       system = "x86_64-linux";
       modules = [
         comin.nixosModules.default
-        ({ pkgs, ... }: {
+        ({ pkgs, lib, ... }: {
           users.users.root.password = "test";
-
+	
+	  boot.loader.grub.device = lib.mkDefault "/dev/sda";
+          fileSystems."/" = lib.mkDefault {
+            device = "/dev/disk/by-label/nixos";
+            fsType = "ext4";
+          };
           services.comin = {
             enable = true;
             hostname = "student-laptop";
