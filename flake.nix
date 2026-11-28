@@ -12,7 +12,7 @@
         ({ pkgs, lib, ... }: {
           users.users.root.password = "test";
 	
-	  boot.loader.grub.device = lib.mkDefault "/dev/sda";
+	  boot.loader.grub.device = lib.mkDefault false;
           fileSystems."/" = lib.mkDefault {
             device = "/dev/disk/by-label/nixos";
             fsType = "ext4";
