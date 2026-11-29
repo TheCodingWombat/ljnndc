@@ -51,7 +51,7 @@
             };
           };
 
-          environment.systemPackages = [ pkgs.hello pkgs.lolcat ];
+          environment.systemPackages = [ pkgs.hello pkgs.cowsay pkgs.lolcat ];
           system.stateVersion = "24.11";
         })
       ];
