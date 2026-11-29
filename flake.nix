@@ -32,7 +32,7 @@
             wants = [ "network-online.target" ];
             path = [ pkgs.curl pkgs.nix pkgs.systemd ];
             script = ''
-              TARGET=$(curl -fsSL https://raw.githubusercontent.com/TheCodingWombat/ljnndc/main/latest-system)
+              TARGET=$(curl -fsSL "https://raw.githubusercontent.com/TheCodingWombat/ljnndc/main/latest-system?$(date +%s)")
               CURRENT=$(readlink -f /run/current-system)
               if [ -n "$TARGET" ] && [ "$TARGET" != "$CURRENT" ]; then
                 nix-store -r "$TARGET"
@@ -50,7 +50,7 @@
             };
           };
 
-          environment.systemPackages = [ pkgs.hello ];
+          environment.systemPackages = [ pkgs.hello pkgs.cowsay pkgs.lolcat ];
           system.stateVersion = "24.11";
         })
       ];
