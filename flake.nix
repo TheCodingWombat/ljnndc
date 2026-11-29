@@ -32,7 +32,7 @@
             wants = [ "network-online.target" ];
             path = [ pkgs.curl pkgs.nix pkgs.systemd ];
             script = ''
-              TARGET=$(curl -fsSL https://githubusercontent.com/TheCodingWombat/ljnndc/main/latest-system)
+              TARGET=$(curl -fsSL https://raw.githubusercontent.com/TheCodingWombat/ljnndc/main/latest-system)
               CURRENT=$(readlink -f /run/current-system)
               if [ -n "$TARGET" ] && [ "$TARGET" != "$CURRENT" ]; then
                 nix-store -r "$TARGET"
