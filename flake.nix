@@ -50,7 +50,7 @@
             };
           };
 
-          environment.systemPackages = [ pkgs.hello pkgs.cowsay ];
+          environment.systemPackages = [ pkgs.hello ];
           system.stateVersion = "24.11";
         })
       ];
