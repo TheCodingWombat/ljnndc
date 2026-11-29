@@ -28,6 +28,7 @@
           # Zero-evaluation updater: reads 1-line pointer from GitHub, fetches closure from Harmonia
           systemd.services.harmonia-deploy = {
             description = "Deploy pre-built NixOS closure from Harmonia";
+            restartIfChanged = false;
             after = [ "network-online.target" ];
             wants = [ "network-online.target" ];
             path = [ pkgs.curl pkgs.nix pkgs.systemd ];
